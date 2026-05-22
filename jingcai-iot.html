@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>鲸彩物联 - 中国公路物流数字化风险管理平台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#1e3a5f',
+                        accent: '#3b82f6',
+                        background: '#f8fafc',
+                        card: '#ffffff',
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'hover': '0 10px 30px -5px rgba(37, 99, 235, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0f172a; /* 外部背景色 */
+        }
+        .mobile-container {
+            max-width: 414px;
+            margin: 0 auto;
+            background-color: #f8fafc;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.3);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .progress-bar {
+            height: 3px;
+            background: linear-gradient(to right, #3b82f6, #60a5fa);
+            width: 0%;
+            transition: width 0.1s;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-open .accordion-content {
+            max-height: 500px;
+        }
+        .tab-active {
+            background-color: #2563eb;
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+    </style>
+</head>
+<body class="text-slate-900">
+<div class="mobile-container">
+<!-- 顶部进度条 -->
+<div class="fixed top-0 left-0 right-0 z-50 max-w-[414px] mx-auto">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+<!-- 模块1：封面/首屏 -->
+<section class="relative h-[600px] flex flex-col items-center justify-center text-white overflow-hidden" id="hero">
+<!-- 背景渐变与装饰 -->
+<div class="absolute inset-0 bg-gradient-to-b from-secondary to-blue-900"></div>
+<div class="absolute inset-0 opacity-20">
+<div class="absolute top-10 left-10 w-32 h-32 rounded-full bg-blue-400 blur-3xl"></div>
+<div class="absolute bottom-20 right-10 w-40 h-40 rounded-full bg-indigo-500 blur-3xl"></div>
+<div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0); background-size: 24px 24px;"></div>
+</div>
+<div class="relative z-10 text-center px-6 fade-in">
+<div class="inline-block px-4 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-sm mb-6">
+                    公路物流数字化风险管理专家
+                </div>
+<h1 class="text-5xl font-bold mb-4 tracking-tight">鲸彩物联</h1>
+<p class="text-lg text-blue-100/80 mb-8 font-light">中国公路物流数字化风险管理平台</p>
+<div class="w-12 h-1 bg-blue-500 mx-auto mb-8 rounded-full"></div>
+<p class="text-xl font-medium tracking-[0.2em] text-white">行路知风雨，无忧通天下</p>
+</div>
+<!-- 向下箭头 -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-blue-300">
+<iconify-icon icon="mdi:chevron-double-down" width="32"></iconify-icon>
+</div>
+</section>
+<!-- 模块2：目录导航 -->
+<section class="px-6 py-12 bg-white" id="menu">
+<h2 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-8">导航目录 / CONTENTS</h2>
+<div class="grid grid-cols-1 gap-4">
+<a class="group flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-primary/30 transition-all" href="#about">
+<div class="flex items-center gap-4">
+<span class="text-primary font-mono font-bold">01</span>
+<span class="font-medium">关于我们</span>
+</div>
+<iconify-icon class="text-slate-300 group-hover:text-primary transition-colors" icon="mdi:arrow-right"></iconify-icon>
+</a>
+<a class="group flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-primary/30 transition-all" href="#services">
+<div class="flex items-center gap-4">
+<span class="text-primary font-mono font-bold">02</span>
+<span class="font-medium">核心服务与价值</span>
+</div>
+<iconify-icon class="text-slate-300 group-hover:text-primary transition-colors" icon="mdi:arrow-right"></iconify-icon>
+</a>
+<a class="group flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-primary/30 transition-all" href="#tech">
+<div class="flex items-center gap-4">
+<span class="text-primary font-mono font-bold">03</span>
+<span class="font-medium">核心技术解析</span>
+</div>
+<iconify-icon class="text-slate-300 group-hover:text-primary transition-colors" icon="mdi:arrow-right"></iconify-icon>
+</a>
+<a class="group flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-primary/30 transition-all" href="#results">
+<div class="flex items-center gap-4">
+<span class="text-primary font-mono font-bold">04</span>
+<span class="font-medium">关键成果展示</span>
+</div>
+<iconify-icon class="text-slate-300 group-hover:text-primary transition-colors" icon="mdi:arrow-right"></iconify-icon>
+</a>
+<a class="group flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-primary/30 transition-all" href="#faq">
+<div class="flex items-center gap-4">
+<span class="text-primary font-mono font-bold">05</span>
+<span class="font-medium">客户关切与解答</span>
+</div>
+<iconify-icon class="text-slate-300 group-hover:text-primary transition-colors" icon="mdi:arrow-right"></iconify-icon>
+</a>
+<a class="group flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-primary/30 transition-all" href="#vision">
+<div class="flex items-center gap-4">
+<span class="text-primary font-mono font-bold">06</span>
+<span class="font-medium">总结与展望</span>
+</div>
+<iconify-icon class="text-slate-300 group-hover:text-primary transition-colors" icon="mdi:arrow-right"></iconify-icon>
+</a>
+</div>
+</section>
+<!-- 模块3：关于我们 -->
+<section class="px-6 py-16 bg-slate-50" id="about">
+<div class="mb-10">
+<span class="text-primary font-bold text-sm tracking-widest uppercase">01 / About Us</span>
+<h2 class="text-3xl font-bold mt-2">关于我们</h2>
+<div class="w-10 h-1 bg-primary mt-4"></div>
+</div>
+<div class="p-6 bg-white rounded-2xl shadow-soft mb-8 border border-slate-100">
+<p class="text-slate-600 leading-relaxed mb-4">
+                    鲸彩物联是一家专注于国内公路物流领域的科技公司，致力于为行业提供覆盖<span class="text-primary font-bold">“人、车、货”</span>全链条的数字化风险管理解决方案。
+                </p>
+<div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl border border-blue-100">
+<iconify-icon class="text-primary mt-1" icon="mdi:bullseye-arrow" width="24"></iconify-icon>
+<div>
+<h4 class="font-bold text-primary">核心使命</h4>
+<p class="text-sm text-blue-800">行路知风雨，无忧通天下</p>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<!-- 人 -->
+<div class="accordion-item bg-white rounded-xl border border-slate-100 overflow-hidden" onclick="toggleAccordion(this)">
+<div class="flex items-center justify-between p-5 cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-600">
+<iconify-icon icon="mdi:account-tie-outline" width="24"></iconify-icon>
+</div>
+<span class="font-bold">人 · 驾驶风控</span>
+</div>
+<iconify-icon class="text-slate-400 transition-transform duration-300 icon-plus" icon="mdi:plus"></iconify-icon>
+</div>
+<div class="accordion-content bg-slate-50 px-5">
+<p class="py-4 text-sm text-slate-600 leading-relaxed">
+                            对驾驶员行为进行全方位监控与风险预警，规范驾驶习惯。通过AI识别疲劳、分心等危险行为，实时提醒纠正。
+                        </p>
+</div>
+</div>
+<!-- 车 -->
+<div class="accordion-item bg-white rounded-xl border border-slate-100 overflow-hidden" onclick="toggleAccordion(this)">
+<div class="flex items-center justify-between p-5 cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+<iconify-icon icon="mdi:truck-outline" width="24"></iconify-icon>
+</div>
+<span class="font-bold">车 · 在途监控</span>
+</div>
+<iconify-icon class="text-slate-400 transition-transform duration-300 icon-plus" icon="mdi:plus"></iconify-icon>
+</div>
+<div class="accordion-content bg-slate-50 px-5">
+<p class="py-4 text-sm text-slate-600 leading-relaxed">
+                            实时追踪车辆动态，提供安全监控与智能辅助驾驶支持。结合ADAS系统，实现AEBS自动刹车、车道偏离预警等功能。
+                        </p>
+</div>
+</div>
+<!-- 货 -->
+<div class="accordion-item bg-white rounded-xl border border-slate-100 overflow-hidden" onclick="toggleAccordion(this)">
+<div class="flex items-center justify-between p-5 cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
+<iconify-icon icon="mdi:package-variant-closed" width="24"></iconify-icon>
+</div>
+<span class="font-bold">货 · 运输保障</span>
+</div>
+<iconify-icon class="text-slate-400 transition-transform duration-300 icon-plus" icon="mdi:plus"></iconify-icon>
+</div>
+<div class="accordion-content bg-slate-50 px-5">
+<p class="py-4 text-sm text-slate-600 leading-relaxed">
+                            保障货物运输过程中的安全与完整性。通过数字化手段优化运输效率，降低货损风险，实现精细化管理。
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 模块4：核心服务与价值 -->
+<section class="px-6 py-16 bg-white" id="services">
+<div class="mb-10">
+<span class="text-primary font-bold text-sm tracking-widest uppercase">02 / Core Services</span>
+<h2 class="text-3xl font-bold mt-2">核心服务与价值</h2>
+<div class="w-10 h-1 bg-primary mt-4"></div>
+</div>
+<!-- Tab 导航 -->
+<div class="flex gap-2 overflow-x-auto hide-scrollbar mb-6 pb-2">
+<button class="service-tab tab-active flex-shrink-0 px-5 py-3 rounded-full text-sm font-medium transition-all" onclick="switchService(0)">智能终端</button>
+<button class="service-tab bg-slate-100 text-slate-600 flex-shrink-0 px-5 py-3 rounded-full text-sm font-medium transition-all" onclick="switchService(1)">在途风控</button>
+<button class="service-tab bg-slate-100 text-slate-600 flex-shrink-0 px-5 py-3 rounded-full text-sm font-medium transition-all" onclick="switchService(2)">智能投保</button>
+<button class="service-tab bg-slate-100 text-slate-600 flex-shrink-0 px-5 py-3 rounded-full text-sm font-medium transition-all" onclick="switchService(3)">智能理赔</button>
+<button class="service-tab bg-slate-100 text-slate-600 flex-shrink-0 px-5 py-3 rounded-full text-sm font-medium transition-all" onclick="switchService(4)">共创方案</button>
+</div>
+<!-- Tab 内容区 -->
+<div class="min-h-[300px] transition-all duration-300" id="serviceContent">
+<!-- 内容由JS填充 -->
+</div>
+</section>
+<!-- 模块5：关键成果 -->
+<section class="px-6 py-20 bg-secondary text-white relative overflow-hidden" id="results">
+<div class="absolute inset-0 opacity-10">
+<iconify-icon class="absolute -bottom-10 -right-10 text-[200px]" icon="mdi:trending-up"></iconify-icon>
+</div>
+<div class="relative z-10 text-center mb-12">
+<h2 class="text-2xl font-bold">关键成果与价值体现</h2>
+<p class="text-blue-300/60 text-sm mt-2">DATA &amp; ACHIEVEMENTS</p>
+</div>
+<div class="grid grid-cols-1 gap-8 relative z-10">
+<div class="text-center">
+<div class="text-5xl font-bold text-blue-400 mb-2 counter" data-target="5000">0</div>
+<div class="text-blue-100/60 text-sm">车辆异常风险干预数</div>
+<p class="text-xs text-blue-200/40 mt-2 px-10">通过主动预警和干预，成功避免了大量潜在事故发生</p>
+</div>
+<div class="h-px bg-white/10 w-2/3 mx-auto"></div>
+<div class="text-center">
+<div class="text-5xl font-bold text-blue-400 mb-2 counter" data-target="1500">0</div>
+<div class="text-blue-100/60 text-sm">合作物流企业及车队客户</div>
+<p class="text-xs text-blue-200/40 mt-2 px-10">获得了广泛市场认可，拥有庞大的客户基础</p>
+</div>
+<div class="h-px bg-white/10 w-2/3 mx-auto"></div>
+<div class="text-center">
+<div class="flex items-baseline justify-center gap-1">
+<div class="text-5xl font-bold text-blue-400 mb-2 counter" data-target="2000">0</div>
+<span class="text-xl font-bold text-blue-400">万+</span>
+</div>
+<div class="text-blue-100/60 text-sm">累计处理事故赔付金额</div>
+<p class="text-xs text-blue-200/40 mt-2 px-10">在风险发生后，能够高效完成理赔，提供坚实保障</p>
+</div>
+</div>
+</section>
+<!-- 模块6：核心技术解析 -->
+<section class="px-6 py-16 bg-slate-50" id="tech">
+<div class="mb-10 text-center">
+<span class="text-primary font-bold text-sm tracking-widest uppercase">03 / Core Technology</span>
+<h2 class="text-3xl font-bold mt-2">全方位主动安全防护</h2>
+<div class="w-10 h-1 bg-primary mx-auto mt-4"></div>
+</div>
+<div class="space-y-6">
+<!-- AEBS -->
+<div class="bg-white p-6 rounded-2xl shadow-soft border border-slate-100 group transition-all hover:ring-2 ring-primary/20">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-red-50 text-red-500 flex items-center justify-center">
+<iconify-icon icon="mdi:car-emergency" width="28"></iconify-icon>
+</div>
+<div>
+<h3 class="font-bold text-lg">AEBS 自动紧急制动</h3>
+<p class="text-xs text-slate-400 uppercase tracking-tighter">Automatic Emergency Braking</p>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex gap-2">
+<span class="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded">原理</span>
+<p class="text-sm text-slate-600">自动探测前方障碍，风险时预警并启动制动。</p>
+</div>
+<div class="flex gap-2">
+<span class="text-xs font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded">价值</span>
+<p class="text-sm text-slate-600">有效降低追尾事故发生率和严重程度。</p>
+</div>
+</div>
+</div>
+<!-- BSD -->
+<div class="bg-white p-6 rounded-2xl shadow-soft border border-slate-100 group transition-all hover:ring-2 ring-primary/20">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-500 flex items-center justify-center">
+<iconify-icon icon="mdi:eye-off-outline" width="28"></iconify-icon>
+</div>
+<div>
+<h3 class="font-bold text-lg">BSD 盲区监测预警</h3>
+<p class="text-xs text-slate-400 uppercase tracking-tighter">Blind Spot Detection</p>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex gap-2">
+<span class="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded">原理</span>
+<p class="text-sm text-slate-600">雷达实时监测两侧盲区，消除视觉死角。</p>
+</div>
+<div class="flex gap-2">
+<span class="text-xs font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded">价值</span>
+<p class="text-sm text-slate-600">显著减少变道、转弯导致的碰撞事故。</p>
+</div>
+</div>
+</div>
+<!-- DMS -->
+<div class="bg-white p-6 rounded-2xl shadow-soft border border-slate-100 group transition-all hover:ring-2 ring-primary/20">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center">
+<iconify-icon icon="mdi:face-recognition" width="28"></iconify-icon>
+</div>
+<div>
+<h3 class="font-bold text-lg">DMS 疲劳驾驶预警</h3>
+<p class="text-xs text-slate-400 uppercase tracking-tighter">Driver Monitoring System</p>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex gap-2">
+<span class="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded">原理</span>
+<p class="text-sm text-slate-600">监测面部疲劳状态（打哈欠/闭眼）及分心。</p>
+</div>
+<div class="flex gap-2">
+<span class="text-xs font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded">价值</span>
+<p class="text-sm text-slate-600">及时通过语音警示，预防疲劳引发事故。</p>
+</div>
+</div>
+</div>
+<!-- LDW -->
+<div class="bg-white p-6 rounded-2xl shadow-soft border border-slate-100 group transition-all hover:ring-2 ring-primary/20">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-500 flex items-center justify-center">
+<iconify-icon icon="mdi:road-variant" width="28"></iconify-icon>
+</div>
+<div>
+<h3 class="font-bold text-lg">LDW 车道偏离预警</h3>
+<p class="text-xs text-slate-400 uppercase tracking-tighter">Lane Departure Warning</p>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex gap-2">
+<span class="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded">原理</span>
+<p class="text-sm text-slate-600">监测行驶轨迹，无意识偏离时发出警告。</p>
+</div>
+<div class="flex gap-2">
+<span class="text-xs font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded">价值</span>
+<p class="text-sm text-slate-600">有效防止注意力不集中导致的侧面碰撞。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 模块7：客户关切与解答 -->
+<section class="px-6 py-16 bg-white" id="faq">
+<div class="mb-10">
+<span class="text-primary font-bold text-sm tracking-widest uppercase">04 / Q&amp;A</span>
+<h2 class="text-3xl font-bold mt-2">客户关切与解答</h2>
+<div class="w-10 h-1 bg-primary mt-4"></div>
+</div>
+<div class="space-y-4">
+<div class="accordion-item border-b border-slate-100" onclick="toggleAccordion(this)">
+<div class="flex items-center justify-between py-5 cursor-pointer">
+<span class="font-bold text-slate-800">数据安全与隐私保护如何保障？</span>
+<iconify-icon class="text-slate-400 transition-transform duration-300 icon-plus" icon="mdi:chevron-down"></iconify-icon>
+</div>
+<div class="accordion-content">
+<div class="pb-6 text-sm text-slate-600 leading-relaxed">
+                            我们郑重承诺：严格遵守法规，坚持数据最小化、脱敏加密、境内存储。仅采集行车安全必需数据，不采集个人敏感信息，数据全程加密，绝不泄露。
+                        </div>
+</div>
+</div>
+<div class="accordion-item border-b border-slate-100" onclick="toggleAccordion(this)">
+<div class="flex items-center justify-between py-5 cursor-pointer">
+<span class="font-bold text-slate-800">系统在复杂工况下可靠吗？</span>
+<iconify-icon class="text-slate-400 transition-transform duration-300 icon-plus" icon="mdi:chevron-down"></iconify-icon>
+</div>
+<div class="accordion-content">
+<div class="pb-6 text-sm text-slate-600 leading-relaxed">
+                            系统成熟稳定，已在国内商用车场景规模化落地。采用多传感器融合技术，适配多种复杂工况，并通过OTA持续优化算法与功能，确保稳定运行。
+                        </div>
+</div>
+</div>
+<div class="accordion-item border-b border-slate-100" onclick="toggleAccordion(this)">
+<div class="flex items-center justify-between py-5 cursor-pointer">
+<span class="font-bold text-slate-800">责任划分与安装是否影响质保？</span>
+<iconify-icon class="text-slate-400 transition-transform duration-300 icon-plus" icon="mdi:chevron-down"></iconify-icon>
+</div>
+<div class="accordion-content">
+<div class="pb-6 text-sm text-slate-600 leading-relaxed">
+                            明确责任边界：驾驶员承担主体责任。因系统缺陷导致的损失，由供应商承担。安装方面采用低功耗设计、无损布线，不影响原厂质保，由专业团队负责。
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- 模块8：总结与展望 -->
+<section class="px-6 py-16 bg-slate-50" id="vision">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-bold">总结与展望</h2>
+<p class="text-slate-400 text-sm mt-2">SUMMARY &amp; VISION</p>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-12">
+<div class="bg-white p-5 rounded-2xl shadow-soft border border-slate-100 text-center">
+<iconify-icon class="text-primary mb-3" icon="mdi:star-outline" width="32"></iconify-icon>
+<h4 class="font-bold text-sm">专注领域</h4>
+<p class="text-[10px] text-slate-400 mt-1">深耕公路物流赛道</p>
+</div>
+<div class="bg-white p-5 rounded-2xl shadow-soft border border-slate-100 text-center">
+<iconify-icon class="text-primary mb-3" icon="mdi:cpu-64-bit" width="32"></iconify-icon>
+<h4 class="font-bold text-sm">技术驱动</h4>
+<p class="text-[10px] text-slate-400 mt-1">AI赋能主动安全</p>
+</div>
+<div class="bg-white p-5 rounded-2xl shadow-soft border border-slate-100 text-center">
+<iconify-icon class="text-primary mb-3" icon="mdi:refresh-circle" width="32"></iconify-icon>
+<h4 class="font-bold text-sm">服务闭环</h4>
+<p class="text-[10px] text-slate-400 mt-1">一站式全链条服务</p>
+</div>
+<div class="bg-white p-5 rounded-2xl shadow-soft border border-slate-100 text-center">
+<iconify-icon class="text-primary mb-3" icon="mdi:shield-check-outline" width="32"></iconify-icon>
+<h4 class="font-bold text-sm">值得信赖</h4>
+<p class="text-[10px] text-slate-400 mt-1">数据安全与责任保障</p>
+</div>
+</div>
+<div class="bg-gradient-to-br from-primary to-blue-700 rounded-3xl p-8 text-white text-center shadow-lg relative overflow-hidden">
+<div class="absolute inset-0 opacity-10">
+<iconify-icon class="absolute top-2 left-2" icon="mdi:cloud-outline" width="60"></iconify-icon>
+<iconify-icon class="absolute bottom-2 right-2" icon="mdi:weather-partly-cloudy" width="80"></iconify-icon>
+</div>
+<p class="text-lg font-medium mb-4 opacity-90">“行路知风雨，无忧通天下”</p>
+<div class="w-8 h-1 bg-white/30 mx-auto mb-6"></div>
+<p class="text-sm leading-relaxed mb-6 opacity-80">
+                    鲸彩物联将持续秉持初心，不断加大研发投入，与广大物流企业携手共进，共同构建一个更安全、更高效、更智能的公路物流新生态。
+                </p>
+<button class="bg-white text-primary px-8 py-3 rounded-full font-bold shadow-xl active:scale-95 transition-transform">
+                    联系我们 · 合作共赢
+                </button>
+</div>
+</section>
+<!-- 底部 -->
+<footer class="px-6 py-12 bg-white text-center border-t border-slate-100">
+<div class="flex items-center justify-center gap-2 mb-4">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white">
+<iconify-icon icon="mdi:whale" width="20"></iconify-icon>
+</div>
+<span class="text-xl font-bold tracking-tight">鲸彩物联</span>
+</div>
+<p class="text-xs text-slate-400 leading-loose">
+                中国公路物流数字化风险管理平台<br/>
+                © 2026 鲸彩物联科技 版权所有
+            </p>
+</footer>
+</div>
+<script>
+        // 核心服务数据
+        const services = [
+            {
+                title: "车载智能终端设备",
+                desc: "硬件+算法双重驱动，构筑风险防御第一道防线。采用高规格工业级芯片，集成ADAS、DMS核心算法，实时处理海量行车数据。",
+                img: "/agent-py/media/generated_images/2026-05-21/bccd385a3f3748f2996c0377384e23c8.jpg",
+                tags: ["硬件+算法", "高精度", "工业级"]
+            },
+            {
+                title: "在途智能风控服务",
+                desc: "通过先进的车载智能设备，实时监控车辆与驾驶员状态，利用AI主动识别并及时干预潜在风险。24小时不间断守护，将事故消灭在萌芽状态。",
+                img: "/agent-py/media/generated_images/2026-05-21/81b16f9d24144ef193a5e3a0c2d0e9de.jpg",
+                tags: ["AI识别", "实时干预", "全天候"]
+            },
+            {
+                title: "智能投保服务",
+                desc: "基于大数据精准的风险评估模型，打破传统定价，为不同客户提供高度定制化、低成本的保险方案。让安全驾驶的客户享受更低保费。",
+                img: "/agent-py/media/generated_images/2026-05-21/6a2bb90b1e0d4bc787f85ec253412bf9.jpg",
+                tags: ["精准评估", "定制方案", "降本增效"]
+            },
+            {
+                title: "智能理赔服务",
+                desc: "大幅简化传统理赔流程，利用OCR识别与智能定损技术手段，实现快速查勘、极速赔付，提升理赔效率。出险无忧，理赔秒到。",
+                img: "/agent-py/media/generated_images/2026-05-21/4348a3210ce8413c8f82c1819a004a51.jpg",
+                tags: ["OCR识别", "极速赔付", "自动化"]
+            },
+            {
+                title: "共创风险管理方案",
+                desc: "不仅是服务提供商，更是合作伙伴。与客户深度沟通，根据其业务场景与特定需求，共同设计并持续优化策略。实现长效安全管理。",
+                img: "/agent-py/media/generated_images/2026-05-21/f183af4129604640a5c9081e00c75c03.jpg",
+                tags: ["深度定制", "持续优化", "伙伴式服务"]
+            }
+        ];
+
+        // 初始化服务内容
+        function switchService(index) {
+            const content = document.getElementById('serviceContent');
+            const tabs = document.querySelectorAll('.service-tab');
+            const data = services[index];
+
+            // 更新Tab样式
+            tabs.forEach((tab, i) => {
+                if(i === index) {
+                    tab.classList.add('tab-active');
+                    tab.classList.remove('bg-slate-100', 'text-slate-600');
+                } else {
+                    tab.classList.remove('tab-active');
+                    tab.classList.add('bg-slate-100', 'text-slate-600');
+                }
+            });
+
+            // 更新内容 (带淡入效果)
+            content.style.opacity = '0';
+            content.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                content.innerHTML = `
+                    <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-100">
+                        <img src="${data.img}" alt="${data.title}" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">${data.title}</h3>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                ${data.tags.map(tag => `<span class="text-[10px] px-2 py-0.5 bg-white border border-blue-100 text-primary rounded-md font-medium">${tag}</span>`).join('')}
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">${data.desc}</p>
+                        </div>
+                    </div>
+                `;
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+            }, 200);
+        }
+
+        // 手风琴切换
+        function toggleAccordion(el) {
+            const isOpen = el.classList.contains('accordion-open');
+            // 关闭所有
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                item.classList.remove('accordion-open');
+                const icon = item.querySelector('.icon-plus');
+                if(icon) icon.style.transform = 'rotate(0deg)';
+            });
+            
+            if(!isOpen) {
+                el.classList.add('accordion-open');
+                const icon = el.querySelector('.icon-plus');
+                if(icon) icon.style.transform = 'rotate(45deg)';
+            }
+        }
+
+        // 数字滚动动画
+        function animateNumbers() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000; // 2秒
+                const step = target / (duration / 16); // 60fps
+                let current = 0;
+
+                const update = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.innerText = Math.floor(current).toLocaleString();
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.innerText = target.toLocaleString();
+                    }
+                };
+                update();
+            });
+        }
+
+        // 滚动监听
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        });
+
+        // 交叉观察器触发动画
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.id === 'results') {
+                        animateNumbers();
+                        observer.unobserve(entry.target);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // 页面初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            switchService(0);
+            observer.observe(document.getElementById('results'));
+        });
+    </script>
+</body>
+</html>
